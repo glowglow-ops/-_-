@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나의 격물 일지 — 가로수 한 그루를 보름간</title>
+<meta name="description" content="신유학 기말 과제. 집 앞 느티나무 한 그루를 보름간 격물하며 쓴 일지와 성찰.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Serif+KR:wght@300;500;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f2ede2; --paper2:#ece5d6; --ink:#211c16; --ink2:#443b30;
+  --mist:#8a8071; --line:#d6cdbb; --bark:#9c5a33; --bark2:#b9794a;
+  --dead:#cfc4b0; --shadow:rgba(33,28,22,.14);
+  --serif:'Noto Serif KR',serif; --batang:'Gowun Batang','Nanum Myeongjo',serif;
+  --sans:'Noto Sans KR',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:var(--batang); line-height:1.95; font-size:17.5px;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+::selection{background:var(--bark);color:#fff}
+
+/* progress */
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--bark);z-index:200;transition:width .1s linear}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:560px;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:#171310 center/cover no-repeat;
+  background-image:url('images/full/20261205_180116.jpg');
+  filter:grayscale(.25) contrast(1.02) brightness(.72);transform:scale(1.05)}
+.hero .veil{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,12,9,.55) 0%,rgba(15,12,9,.15) 35%,rgba(15,12,9,.4) 70%,rgba(18,14,10,.9) 100%)}
+.hero .inner{position:relative;z-index:2;max-width:860px;margin:0 auto;width:100%;padding:0 32px 10vh;color:#f6f1e7}
+.hero .kick{font-family:var(--sans);font-weight:500;letter-spacing:.42em;font-size:12px;
+  text-transform:uppercase;color:var(--bark2);margin-bottom:26px;padding-left:4px}
+.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(38px,8vw,78px);line-height:1.08;
+  letter-spacing:-.01em;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+.hero h1 em{font-style:normal;color:var(--bark2)}
+.hero .sub{font-size:clamp(15px,2.2vw,19px);color:#e6ddcd;margin-top:22px;max-width:30em;line-height:1.85}
+.hero .meta{font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:#c7bba6;margin-top:30px}
+.scroll{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;
+  font-family:var(--sans);font-size:10.5px;letter-spacing:.3em;color:#d8ccb6;text-align:center}
+.scroll .l{display:block;width:1px;height:40px;background:linear-gradient(var(--bark2),transparent);margin:10px auto 0;animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* layout */
+.wrap{max-width:720px;margin:0 auto;padding:0 28px}
+section{padding:92px 0}
+.sechead{margin-bottom:38px}
+.sechead .no{font-family:var(--serif);font-weight:700;color:var(--bark);font-size:15px;letter-spacing:.3em;display:block;margin-bottom:14px}
+.sechead h2{font-family:var(--serif);font-weight:700;font-size:clamp(25px,5vw,34px);line-height:1.3;letter-spacing:-.01em}
+.sechead .en{font-family:var(--sans);font-size:11px;letter-spacing:.3em;color:var(--mist);text-transform:uppercase;margin-top:12px}
+p{margin:0 0 20px}
+p.lead{font-size:clamp(18px,2.6vw,21px);line-height:1.9;color:var(--ink)}
+.em{color:var(--bark);font-weight:700}
+.q{font-family:var(--serif);font-weight:300;font-size:clamp(20px,3.6vw,27px);line-height:1.6;
+  color:var(--ink2);text-align:center;margin:50px auto;max-width:18em;position:relative}
+.q:before,.q:after{content:'';display:block;width:34px;height:1px;background:var(--bark);margin:22px auto}
+.hanja{font-family:var(--serif);color:var(--bark);font-weight:500}
+.divider{display:flex;align-items:center;gap:16px;max-width:720px;margin:0 auto;padding:0 28px;color:var(--line)}
+.divider:before,.divider:after{content:'';flex:1;height:1px;background:var(--line)}
+.divider span{font-family:var(--serif);color:var(--mist);font-size:14px;letter-spacing:.3em}
+
+.band{background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.band.dark{background:#1b1712;color:#e9e0d0;border-color:#2f2922}
+.band.dark .sechead h2{color:#f4ecdc}
+.band.dark .sechead .no{color:var(--bark2)}
+.band.dark p{color:#d8cdb9}
+.band.dark .em{color:var(--bark2)}
+
+/* fact cards */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:30px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:20px 20px 22px;position:relative}
+.fact .t{font-family:var(--serif);font-weight:700;font-size:16px;margin-bottom:9px;color:var(--ink)}
+.fact .t b{color:var(--bark);font-weight:700;margin-right:6px}
+.fact p{font-size:14.5px;line-height:1.75;color:var(--ink2);margin:0}
+.note{font-family:var(--sans);font-size:12.5px;line-height:1.7;color:var(--mist);margin-top:22px;
+  border-left:2px solid var(--line);padding-left:14px}
+
+/* annotated */
+.annot{position:relative;margin:34px auto 0;max-width:560px;border-radius:5px;overflow:hidden;box-shadow:0 16px 40px -18px var(--shadow)}
+.annot img{width:100%;filter:grayscale(.1) contrast(1.02)}
+.mk{position:absolute;width:30px;height:30px;border-radius:50%;background:rgba(156,90,51,.92);
+  border:2px solid #fff;color:#fff;font-family:var(--sans);font-weight:700;font-size:14px;
+  display:grid;place-items:center;cursor:pointer;transform:translate(-50%,-50%);z-index:3;
+  box-shadow:0 2px 10px rgba(0,0,0,.4);transition:transform .2s;animation:pulse 2.6s ease-in-out infinite}
+.mk:hover{transform:translate(-50%,-50%) scale(1.18)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(156,90,51,.5)}50%{box-shadow:0 0 0 9px rgba(156,90,51,0)}}
+.callout{font-family:var(--sans);font-size:13px;line-height:1.7;color:var(--ink2);
+  background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--bark);
+  border-radius:4px;padding:15px 17px;margin:16px auto 0;max-width:560px;min-height:62px}
+.callout b{font-family:var(--serif);color:var(--bark);display:block;margin-bottom:4px;font-size:14.5px}
+.callout .hint{color:var(--mist)}
+
+/* catalogue */
+.cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:8px;max-width:960px;margin-left:auto;margin-right:auto;padding:0 20px}
+.card{position:relative;aspect-ratio:3/4;border-radius:4px;overflow:hidden;cursor:pointer;
+  background-color:#211c16;box-shadow:0 8px 20px -12px var(--shadow);
+  transform:translateY(0);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 34px -16px var(--shadow)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.22) brightness(.92) contrast(1.03);transition:filter .4s,transform .5s}
+.card:hover img{filter:grayscale(0) brightness(1) contrast(1.05);transform:scale(1.05)}
+.card .grad{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(14,11,8,.82) 100%)}
+.card .d{position:absolute;left:12px;bottom:10px;z-index:2;color:#f4ece0}
+.card .d .n{font-family:var(--serif);font-weight:700;font-size:20px;line-height:1}
+.card .d .w{font-family:var(--sans);font-size:10.5px;letter-spacing:.14em;color:#d3c6af;margin-top:3px}
+.card .cnt{position:absolute;top:9px;right:10px;z-index:2;font-family:var(--sans);font-size:10px;
+  color:#efe6d4;background:rgba(20,16,12,.5);backdrop-filter:blur(2px);padding:3px 7px;border-radius:20px}
+.card.empty{background:repeating-linear-gradient(135deg,#231d16,#231d16 8px,#282118 8px,#282118 16px);
+  display:flex;align-items:flex-end}
+.card.empty .mark{position:absolute;top:0;left:0;right:0;bottom:34px;display:grid;place-items:center;
+  color:#5a4f3f;font-family:var(--serif);font-size:13px;letter-spacing:.2em}
+.card.special:after{content:'12:17:17';position:absolute;top:9px;left:10px;z-index:2;
+  font-family:var(--sans);font-size:9.5px;letter-spacing:.08em;color:#1b140d;background:var(--bark2);
+  padding:3px 7px;border-radius:20px;font-weight:700}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;
+  background:rgba(16,12,9,.86);backdrop-filter:blur(4px);padding:24px}
+.modal.on{display:flex;animation:fade .3s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.mbox{background:var(--paper);border-radius:6px;max-width:980px;width:100%;max-height:92vh;
+  display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.6);animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(24px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.mimg{background:#19140f;position:relative;display:flex;flex-direction:column}
+.mimg .main{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mimg .main img{max-width:100%;max-height:100%;object-fit:contain}
+.mimg .strip{display:flex;gap:7px;padding:10px;background:#120e0a;overflow-x:auto;flex-wrap:wrap;justify-content:center}
+.mimg .strip img{width:46px;height:58px;object-fit:cover;border-radius:3px;cursor:pointer;opacity:.5;
+  border:2px solid transparent;transition:opacity .2s}
+.mimg .strip img.sel{opacity:1;border-color:var(--bark2)}
+.mimg .tstamp{position:absolute;top:12px;left:14px;font-family:var(--sans);font-size:11px;letter-spacing:.1em;
+  color:#efe6d4;background:rgba(14,10,7,.55);padding:4px 9px;border-radius:20px}
+.mimg .noimg{flex:1;display:grid;place-items:center;color:#6a5e4b;font-family:var(--serif);
+  font-size:15px;letter-spacing:.2em;text-align:center;padding:40px;line-height:2}
+.mtext{padding:40px 38px 36px;overflow-y:auto}
+.mtext .hd{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.mtext .hd .big{font-family:var(--serif);font-weight:900;font-size:40px;color:var(--ink);line-height:1}
+.mtext .hd .w{font-family:var(--sans);font-size:12px;letter-spacing:.14em;color:var(--mist)}
+.mtext .pull{font-family:var(--serif);color:var(--bark);font-weight:500;font-size:15px;
+  margin:4px 0 22px;letter-spacing:.01em}
+.mtext p{font-size:15.5px;line-height:1.95;color:var(--ink2);margin-bottom:15px}
+.mtext .special{margin-top:18px;background:#211c16;color:#ece2cf;border-radius:5px;padding:18px 20px;
+  font-size:14.5px;line-height:1.8}
+.mtext .special b{color:var(--bark2)}
+.mclose{position:absolute;top:14px;right:16px;z-index:5;width:40px;height:40px;border-radius:50%;
+  border:none;background:rgba(20,15,11,.5);color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.mnav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:44px;height:44px;border-radius:50%;
+  border:none;background:rgba(20,15,11,.42);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.mnav:hover{background:var(--bark)}
+.mnav.prev{left:14px}.mnav.next{right:14px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* footer */
+footer{background:#1b1712;color:#b4a991;padding:70px 28px 60px;text-align:center;font-family:var(--sans)}
+footer .seal{font-family:var(--serif);color:var(--bark2);font-size:22px;letter-spacing:.3em;margin-bottom:22px}
+footer p{font-size:12.5px;line-height:2;color:#9a8e78;margin:0}
+footer .src{font-size:11px;color:#6f6453;margin-top:20px;line-height:1.9;max-width:34em;margin-left:auto;margin-right:auto}
+
+@media(max-width:720px){
+  body{font-size:16.5px}
+  section{padding:66px 0}
+  .mbox{grid-template-columns:1fr;max-height:94vh}
+  .mimg{max-height:46vh}
+  .mtext{padding:26px 24px 30px}
+  .mtext .hd .big{font-size:32px}
+  .mnav{width:38px;height:38px}
+  .cat{grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="bg"></div>
+  <div class="veil"></div>
+  <div class="inner">
+    <div class="kick">신유학 · 期末 · 나의 格物 日誌</div>
+    <h1>가로수 한 그루를<br>보름간 <em>격물</em>하다</h1>
+    <p class="sub">집 앞을 매일 지나치던 느티나무 한 그루. 나설 때 한 번, 들어올 때 한 번. 12월 5일부터 17일까지, 한 나무를 바라보며 적은 일지와 성찰.</p>
+    <div class="meta">체육교육학과 · 철학 — 김민성 &nbsp;|&nbsp; 2026.12.05 – 12.17</div>
+  </div>
+  <div class="scroll">SCROLL<span class="l"></span></div>
+</header>
+
+<!-- 一 여는 글 -->
+<section>
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="no">一</span>
+      <h2>왜 하필, 나무 한 그루였나</h2>
+      <div class="en">Prologue · 格物致知</div>
+    </div>
+    <p class="lead rv">『대학(大學)』은 공부의 길을 여덟 마디로 세운다. <span class="hanja">격물(格物)·치지·성의·정심·수신·제가·치국·평천하.</span> 세상을 평안케 하는 그 먼 길의 맨 첫걸음이 바로 격물, 사물에 나아가 앎에 이르는 일이다. 과제는 그 첫 글자를 내 몸으로 직접 해보라는 것이었다.</p>
+    <p class="rv">선생님은 이렇게 말했다. AI가 아무리 정리를 잘해줘도, 끝내 대신 못 해주는 것이 하나 있다고. “그래서 <span class="em">너의 느낌</span>이 어땠어?”라는 물음에 답할 수 있는 건 나뿐이라고. 내 몸뚱이로 가서 닿고, 만지고, 감지한 것 — 그것만이 AI가 건드릴 수 없는 ‘원(原)자료’라고. 그러니 스쳐 지나갔을 동식물 하나를 정해 최소 이레, 직접 가서 보라 했다.</p>
+    <p class="rv">두 개의 렌즈가 주어졌다. 하나는 <span class="em">주자(朱子)</span>의 격물. 사물에 나아가 이치를 궁구하고(즉물궁리), 요리 보고 조리 보고 찾아보고 물어서, 오래 쌓이면 어느 날 환하게 꿰뚫린다(활연관통). 다른 하나는 <span class="em">양명(陽明)</span>의 격물. 이치는 밖이 아니라 내 마음에 있으니(심즉리), 재고 따질 것 없이 타고난 양지(良知)를 그대로 펼치면 된다. 나는 이 둘을 넘나들며, 비 내리던 저녁에 처음 그 나무 앞에 섰다.</p>
+    <div class="q rv">나설 때 한 번,<br>들어올 때 한 번.</div>
+  </div>
+</section>
+
+<!-- 二 배운 것에서 받은 느낌 -->
+<div class="band">
+<section>
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="no">二</span>
+      <h2>배운 것에서 받은 느낌</h2>
+      <div class="en">Before I started · 朱子 vs 陽明</div>
+    </div>
+    <p class="rv">수업에서 두 사람을 배울 때, 솔직히 나는 <span class="em">양명 쪽에 더 끌렸다</span>. 내 마음을 먼저 믿고 세운 다음 세상으로 나아간다는 말이, 늘 확신 없이 재고 따지다 지치는 나에게는 시원하게 들렸다. 측은지심은 계산 끝에 오는 게 아니라 그냥 솟는다는 말도 좋았다. 양명이 대나무를 이레간 노려보다 병이 났다는 일화마저, 꼼꼼함의 끝에서 무너지는 모습이 어쩐지 남 같지 않았다.</p>
+    <p class="rv">그런데 미심쩍었다. 내 마음을 어떻게 그렇게 믿나. 내 측은지심은 미약하고, 이랬다저랬다 하고, 대개 나는 이기적인데. 그 흔들리는 마음을 ‘그게 바로 이치’라며 덜컥 세우는 일이, 나에게는 영 자신이 없었다. 오히려 나는 운동이든 공부든 <span class="em">꾸역꾸역</span> 쌓아 올리는 데서 안도하는 사람, 어딘가 선비 같은 구석이 있는 사람이다. 그렇다면 나는 주자 쪽인가.</p>
+    <p class="rv">결론을 내리지 못한 채, 두 미심쩍음을 다 안고 나무로 갔다. 머리로 고른 것은 양명이었지만 몸에 밴 것은 주자였고, 어느 쪽이 맞는지는 책이 아니라 그 나무가 말해줄 것 같았다. 그래서 이 일지는 사실 <span class="em">두 사람 사이에서 보름을 서성인 기록</span>이다.</p>
+  </div>
+</section>
+</div>
+
+<!-- 三 느티나무라는 종 -->
+<section>
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="no">三</span>
+      <h2>느티나무라는 종(種)</h2>
+      <div class="en">Zelkova serrata · the species</div>
+    </div>
+    <p class="rv">먼저 ‘앎’의 쪽, 주자가 찾아보라던 그 객관적인 사실부터. 내가 격물한 나무는 수피가 비늘처럼 떨어져 주황빛 속살이 드러나고, 낮은 곳에서 여러 갈래로 갈라져 부챗살처럼 퍼진 수형으로 보아 <span class="em">느티나무</span>로 추정된다.</p>
+    <div class="facts rv">
+      <div class="fact"><div class="t"><b>科</b>느릅나무과</div><p>학명 <i>Zelkova serrata</i>. 낙엽활엽 교목으로, 다 자라면 20~30m에 이르는 큰키나무다.</p></div>
+      <div class="fact"><div class="t"><b>壽</b>천 년을 사는 나무</div><p>수백 년에서 천 년까지 사는 장수목. 마을 어귀의 정자나무·당산나무로 심어 수호목으로 삼아 왔다.</p></div>
+      <div class="fact"><div class="t"><b>皮</b>비늘로 벗는 수피</div><p>어릴 땐 매끈한 회갈색이지만, 늙으면 껍질이 비늘조각처럼 떨어지며 주황빛 속켜가 드러난다.</p></div>
+      <div class="fact"><div class="t"><b>葉</b>톱니 잎, 가을 단풍</div><p>잎은 어긋나고 끝이 뾰족하며 가장자리에 톱니가 있다. 가을이면 황색에서 적갈색으로 물든다.</p></div>
+      <div class="fact"><div class="t"><b>實</b>날개 없는 열매</div><p>암수한그루. 봄에 작은 꽃이 피고, 가을에 작고 둥근 열매를 맺는다. 느릅나무와 달리 날개가 없다.</p></div>
+      <div class="fact"><div class="t"><b>材</b>단단하고 고운 결</div><p>결이 아름답고 단단해 예부터 가구와 전통 건축의 기둥재로 귀히 쓰였다. 도시의 가로수로도 흔하다.</p></div>
+    </div>
+    <p class="note rv">※ 수종은 현장 관찰과 수피·수형에 근거한 추정이며, 참느릅나무일 가능성도 배제하지 않는다. 잎과 열매를 확인하면 더 좁힐 수 있으나, 관찰 기간이 겨울이라 잎이 거의 떨어진 상태였다. 위 식물학적 서술은 일반적으로 확립된 사실에 따른다.</p>
+  </div>
+</section>
+
+<!-- 四 이 한 그루 -->
+<div class="band">
+<section>
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="no">四</span>
+      <h2>이 한 그루 — 내가 만난 나무</h2>
+      <div class="en">This one tree · 표식을 눌러보세요</div>
+    </div>
+    <p class="rv">종(種)으로서의 느티나무는 천 년을 사는 당당한 나무지만, 내가 만난 이 한 그루는 달랐다. 도심 보도에 심겨, 한쪽은 건물 벽에 눌리고 수피는 불에 탄 듯 벗겨진 채였다. 같은 본성을 타고났어도 놓인 자리가 다르면 저렇게 다른 모습이 된다 — 리(理)는 하나이되 기질(氣)의 조합이 저마다 다르다던, 그 말이 눈앞에 서 있었다.</p>
+    <div class="annot rv" id="annot">
+      <img src="images/full/20261217_121717.jpg" alt="관찰한 느티나무 전경">
+      <button class="mk" style="left:16%;top:17%" data-c="0">1</button>
+      <button class="mk" style="left:35%;top:72%" data-c="1">2</button>
+      <button class="mk" style="left:50%;top:40%" data-c="2">3</button>
+      <button class="mk" style="left:46%;top:92%" data-c="3">4</button>
+    </div>
+    <div class="callout rv" id="callout">
+      <b>표식(①~④)을 눌러 이 나무가 겪은 것을 보세요</b>
+      <span class="hint">벗겨진 수피, 한쪽으로만 뻗은 가지, 잘린 밑동, 도심의 발밑 — 이 나무의 기질(氣)은 이렇게 새겨졌다.</span>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- 五 도록 -->
+<section>
+  <div class="wrap">
+    <div class="sechead rv" style="text-align:center">
+      <span class="no">五</span>
+      <h2>보름의 도록 — 열세 날의 기록</h2>
+      <div class="en">The Catalogue · 12.05 – 12.17 · 날짜를 눌러 펼쳐 보세요</div>
+    </div>
+  </div>
+  <div class="cat rv" id="cat"></div>
+</section>
+
+<div class="divider rv"><span>格 物 日 誌</span></div>
+
+<!-- 六 나의 격물은 -->
+<div class="band dark">
+<section>
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="no">六</span>
+      <h2>그래서 나의 격물은,<br>어떤 격물이었나</h2>
+      <div class="en">What my 格物 turned out to be</div>
+    </div>
+    <p class="rv">돌아보면 나는 <span class="em">주자식으로 했다</span>. 보름간 매일 찾아가 요리 보고 조리 보고, 각도를 바꿔 들여다보고, 끝내 한 가지 사실을 알아냈다. 이 나무는 건물에 닿지 않도록 한쪽 가지가 모두 잘려, 도로 쪽으로만 자라고 있었다. 즉물궁리란 바로 이런 것이었다. 가지 않았으면 영영 몰랐을 사실.</p>
+    <p class="rv">그런데 정작 내 안에서 일어난 것은 <span class="em">양명이었다</span>. 아무 상관없던 나무에 첫날 마음이 아렸고(12/5), 밑에 떨어진 종이컵을 나도 모르게 치웠고(12/14), 어느새 정이 들었고(12/15), 하루 못 본 사이 사라질까 아쉬웠다(12/13). 양명은 말했다 — 초목이 꺾인 것을 봐도, 깨진 기와와 주춧돌을 봐도 측은한 마음이 인다고. 죽은 듯한 가지와 잘린 밑동 앞에서 내가 느낀 것이 정확히 그것이었다. 그 마음은 재고 따져서 온 것이 아니었다.</p>
+    <div class="q rv" style="color:#d8cdb9">양명은 이레 만에 병이 났는데,<br>나는 보름을 하고도 멀쩡했다.</div>
+    <p class="rv">왜 나는 병나지 않았을까. 양명은 이치를 <span class="em">얻어내려고</span> 대나무를 노려봤다. 나는 그러지 않았다. 나설 때 한 번, 들어올 때 한 번 — 나는 나무를 <span class="em">만나러</span> 갔을 뿐, 캐내려 매달리지 않았다. 노려봄이 아니라 안부였다. 그 차이가 이레와 보름을 갈랐다.</p>
+    <p class="rv">그래서 내가 내린 결론은 이렇다. 측은지심이, 정이, 처음부터 또렷이 있었던 건 아니다. 있었대도 덮여 있었다. 그것을 깨운 것은 <span class="em">매일 찾아간 그 반복</span>이었다. 마음(양지)은 양명의 말대로 내 안에 있었으되, 그 마음을 깨운 건 주자식의 꾸준함이었다. 두 길은 싸우는 것이 아니라 한 몸이었다. 죽은 가지와 산 가지가 끝내 한 나무이듯이.</p>
+    <p class="rv">그럼에도 — 끝내 <span class="em">나무는 나무였고, 나는 나였다</span>. 영혼이 있는지 없는지 나는 모르고, 비명처럼 보이던 날도 포근해 보이던 날도 실은 내 마음의 날씨였을 것이다. 마지막 사진이 12시 17분 17초에 찍힌 그 거짓말 같은 우연조차, 의미를 준 것은 나무가 아니라 나였다. 그 거리를 인정하는 것 — 어쩌면 그것까지가 나의 격물이었다.</p>
+  </div>
+</section>
+</div>
+
+<!-- 七 대학원으로 -->
+<section>
+  <div class="wrap">
+    <div class="sechead rv">
+      <span class="no">七</span>
+      <h2>머무름에 대하여 —<br>그리고 다음 걸음</h2>
+      <div class="en">What school taught me, and the next step</div>
+    </div>
+    <p class="rv">나는 무언가를 끝낼 때마다 공허해지는 사람이다. 과제를, 시험을, 맡은 일을 한 단락 마치고 숨을 고르는 바로 그 틈에서 ‘이게 의미가 있었을까’가 스며든다. 격물을 마친 17일에도 어김없이 아쉬움과 공허가 왔다. 그런데 이번엔 조금 달랐다. 끝났는데도, 그 나무가 자꾸 눈앞에 선했다.</p>
+    <p class="rv">나는 떠남을 잘 상상하지 못한다. 어디로 간들 더 나을 천국은 없을 것 같아서, 떠나기보다 이 자리에서 버티는 쪽을 택해 왔다. 나무는 애초에 떠날 수 없는 존재다. 한쪽 가지가 잘린 채 그 자리에 붙박여, 그래도 도로 쪽으로 기어이 가지를 뻗는다. 보름간 매일 떠났다 돌아온 것은 오히려 나였다. 그 반복 위에서, 나는 <span class="em">머무름도 하나의 공부</span>라는 것을 배웠다. 도가가 말한, 떠나지 않고 제자리를 지키는 그 묵묵함.</p>
+    <p class="rv">가장 두려운 것은 AI 시대의 30년 뒤다. 효율이 모든 걸 집어삼키고, 스스로 사유하는 ‘생각의 지구력’이 녹아내릴까 봐. 그런데 이 보름이 바로 그 지구력을 벼리는 일이었다. 챗봇은 느티나무를 완벽히 설명해 주지만, “그래서 너는 어땠어?”에는 끝내 답하지 못한다. 그 답은 보름을 직접 선 사람에게만 있다. <span class="em">격물은 AI가 대신 못 하는 유일한 공부</span>, 몸으로 천천히 닿아 길러낸 숫돌이었다.</p>
+    <p class="rv">중용(中庸)은 천지가 쉼 없이 묵묵히 만물을 낳고 기른다 했고, 사람이 거기에 나란히 서서 그 화육(化育)을 돕는다 했다. 거창하게 말하고 싶진 않다. 나는 종이컵 하나를 치웠을 뿐이다. 하지만 맹자가 말한 측은지심을 조금씩 넓혀 가는 일이 결국 <span class="em">여민동락</span>이라면, 내가 가려는 길 — 더 많은 사람이 덜 아프고 더 오래 살도록 궁리하는 보건정책의 공부 — 도 그 측은지심을 제도로 확충하는 일일 것이다. 나무 한 그루에서 종이컵을 줍던 마음과, 그리 멀지 않은 곳에.</p>
+    <div class="q rv">이 모든 이동이 도망이 아니라<br>연속이기를.</div>
+    <p class="rv">가을이면 서울대 보건대학원으로 간다. 보건정책관리. 새 출발 앞에서 여전히 숨이 턱 막히고 회의가 들지만, 보름간 한 나무를 지킨 눈으로 보니 조금 다르게 보인다. 더 날카로운 지성과, 더 인자한 성격으로. 퇴화를 거부하며, 재고 따지되 끝내 만나러 가는 걸음으로. 격물하듯, 스쳐 지나갔을 것을 기어이 알아보는 눈으로. 그렇게 다음 자리에서도, 가볍지 않게 존재하고 싶다.</p>
+    <p class="rv" style="margin-top:30px;color:var(--mist);font-size:15px">마지막 사진의 시각은 12시 17분 17초였다. 날짜와 똑같이 겹친 그 숫자를, 나는 미신으로 믿고 싶지 않다. 다만 — 보름을 꼬박 그 나무를 본 사람만이 그 숫자를 알아본다. 스쳐 지나갔을 것을 알아보는 눈, 어쩌면 그것 하나가 이 격물이 내게 남긴 전부다.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="seal">格物致知</div>
+  <p>나의 격물 일지 · 가로수 한 그루를 보름간</p>
+  <p>관찰 기간 2026.12.05 – 12.17 · 도심 보도의 느티나무(추정) 한 그루</p>
+  <p class="src">사진 22점은 촬영 당시 날짜·시각 그대로입니다. 느티나무에 관한 식물학적 서술은 일반적으로 확립된 사실에 따랐고, 주자·양명 및 『대학』·『맹자』·『중용』에 관한 내용은 수업에서 배운 바와 널리 알려진 학술적 사실에 근거합니다. 모든 관찰과 성찰, 일지의 문장은 지은이 본인의 것입니다.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="mbox" id="mbox">
+    <button class="mclose" id="mclose" aria-label="닫기">✕</button>
+    <button class="mnav prev" id="mprev" aria-label="이전 날">‹</button>
+    <button class="mnav next" id="mnext" aria-label="다음 날">›</button>
+    <div class="mimg" id="mimg"></div>
+    <div class="mtext" id="mtext"></div>
+  </div>
+</div>
+
+<script>
+const BASE_T=['느티나무 한 그루를 보름간'];
+// 四: callouts
+const CALL=[
+ {t:'① 불에 탄 듯 벗겨진 수피', d:'왼쪽 가지는 껍질이 다 벗겨져 허연 속살이 드러나고 끝이 잘려, 마치 불에 탄 듯했다. 늙은 느티나무가 비늘로 수피를 벗는 것과 손상이 겹쳐, 죽은 듯 보였다. — 산 가지와 죽은 가지가 한 몸이다.'},
+ {t:'② 낮은 곳에서 갈라지는 줄기', d:'밑동부터 여러 갈래로 갈라져 부챗살처럼 퍼진다. 느티나무 특유의 수형이자, 주자도 양명도 바라봤을 바로 그 ‘몸’이다.'},
+ {t:'③ 한쪽으로만 뻗은 가지', d:'건물 벽에 닿지 않도록 그쪽 가지는 모두 잘렸다. 그래서 도로 쪽으로만 자란다. 가지 않았으면 몰랐을, 즉물궁리로 알아낸 사실.'},
+ {t:'④ 도심 보도의 발밑', d:'좁은 보호 틀 안, 답압과 복토 속에 선다. 리(理)는 같아도 놓인 자리의 기질(氣)이 이 나무를 이렇게 만들었다.'}
+];
+// 五: 일지 데이터
+const F='images/full/', TH='images/thumb/';
+const DAYS=[
+ {d:'12.05',w:'토',pull:'뭔가, 마음 한 켠이 아렸다.',
+  ph:[['20261205_180116.jpg','18:01'],['20261205_180121.jpg','18:01'],['20261205_180132.jpg','18:01']],
+  tx:['첫 격물을 시작한 날. 비가 많이 내리는 날이었고, 매일 오가던 집 근처 동식물을 유심히 보면서 지나오다, 휑하고 고독하게 비를 억수같이 맞고 있는 가로수를 하나 발견했다.',
+      '비에 젖어 진한 검정색을 띠고 있지만, 잎은 거의 다 떨어지고 남아있는 일부 잎사귀만이 위태롭게 자리하고 있었다. 반대편을 살펴보니 나무 껍질이 다 벗겨지고 크게 손상된 부분, 마치 불에 탄 듯한 모습이 부각되었다. 차갑게 비가 쏟아지는데, 나무는 마치 불에 탄 듯했다.',
+      '이 날 처음 알게 된 사실. 이 나무는 도로 쪽으로만 가지가 뻗어 있고, 건물이 있는 쪽으로는 닿지 않게끔 가지치기가 되어 한쪽으로만 성장하는 나무였다.',
+      '뭔가, 마음 한 켠이 아렸다.']},
+ {d:'12.06',w:'일',pull:'아직 껍질 안의 생기는 남아있는 모습.',
+  ph:[['20261206_130018.jpg','13:00'],['20261206_130026.jpg','13:00'],['20261206_130032.jpg','13:00'],['20261206_181354.jpg','18:13']],
+  tx:['비에 젖고 습기를 머금은 나무는 마치 다 타버린 숯마냥 검게 변해 있었다. 그래도 가까이서 흔적을 확인해보니 이물질도 있고, 아직 껍질 안의 생기는 남아 있는 모습.',
+      '껍질이 벗겨져 속살이 드러난 부분도 자세히 들여다보았다. 정말 불에 탄 것처럼 손상되고, 새로운 줄기가 자라나려다 멈춘 것 같은 모습마저 있었다.',
+      '저녁에 관찰한 나무는 한결 안정되어 보였다. 큰 줄기는 다시 무던한 갈색이 되었고, 껍질이 벗겨진 부위도 덜 처량해 보이는 뽀얀 색을 띠었다.']},
+ {d:'12.07',w:'월',pull:'어찌 저 잎들은 아직까지 살아남았을까.',
+  ph:[['20261207_131656.jpg','13:16']],
+  tx:['비가 내리다 멈추기를 반복하는 날. 내가 나무를 마주했을 땐 비가 내리지 않아, 눈부시지 않은 하늘을 배경으로 하늘로 뻗은 잔가지들과 그 끝에 위태롭게 자리한 나뭇잎들을 보았다.',
+      '하나하나를 생각하면 처량해 보이기도 하고, 어찌 저 잎들은 아직까지 살아남았을까 싶기도 하다. 또 한편으로는 — 나도 저렇게 계절이 흐르고 시간이 지나도 내가 나고 자란 나무에 의지해 붙어 살 수 있을까, 아니면 멀리 떨어져 나가는 낙엽이 될까 싶기도 하다.']},
+ {d:'12.08',w:'화',pull:'오늘은 내 생일이다.',
+  ph:[['20261208_100755.jpg','10:07'],['20261208_202257.jpg','20:22']],
+  tx:['비가 내렸고, 또다시 나무는 숯처럼 검게 진해졌다. 그런데 오늘은 처량함보다 위험한 느낌이 더 들었다. 공포영화에 나오는 황량한 숲속 나무 같은 느낌.',
+      '그리고 오늘은 내 생일이다. 나도 언제 어떻게 태어났는지 직접 확인할 수는 없다. 나도 언젠가 이 세상에 하나의 인간으로, 존재로 당도했고, 이 나무 또한 그랬을 터인데. 내가 지금 이런 사람이 되어 이렇게 살아갈 줄 전혀 몰랐듯이, 이 나무도 만약 영혼이 있다면 자신이 이런 모습일 거라고 감히 상상이나 했을까.']},
+ {d:'12.09',w:'수',pull:'하나하나가 생각보다 고달파 보인다.',
+  ph:[['20261209_075717.jpg','07:57']],
+  tx:['썰렁함이 더 느껴진다. 날씨가 계속 오락가락하는 탓일까. 길거리의 잎 떨어진 가로수는 집중해서 볼 일이 없었는데, 집중해서 보니 하나하나가 생각보다 고달파 보인다.']},
+ {d:'12.10',w:'목',pull:'저 친구도 잘리지 않고 자랐다면.',
+  ph:[['20261210_143008.jpg','14:30'],['20261210_143010.jpg','14:30']],
+  tx:['비가 많이 내리지만 오늘따라 따뜻한 느낌이 평소보다 더 들었다. 빗방울을 맞으면서도 떨어지지 않으려 견디는 나뭇잎을 보니, 저런 악착같음이 필요한 듯도 하고, 어리석어 보이기도 한다.',
+      '오늘따라 유독 저 껍질 벗겨진 가지에, 자라다 뭉툭 잘려버린 줄기 밑동이 눈에 들어온다. 저 친구도 잘리지 않고 자랐다면 어떤 모습이었을까.',
+      '잔가지와 잎들은 마치 뇌 또는 혈관을 보는 듯하다. 나무가 땅속에서 뿌리끼리 연결되어 지반을 튼튼히 한다는데, 하늘에서 줄기끼리 이어져 끈끈해지기는 — 적어도 도시에서는 불가능한 일처럼 보인다.']},
+ {d:'12.11',w:'금',pull:'자신이 있어야 할 곳에 잘 있는 듯한.',
+  ph:[['20261211_080542.jpg','08:05'],['20261211_183636.jpg','18:36']],
+  tx:['날씨 좋은 날, 하늘 맑은 날 마주한 나무는 무언가 편안해 보였다. 기분 탓이겠지만, 오늘은 마치 자신이 있어야 할 곳에 잘 있는 듯한 안정된 느낌이 들었다.',
+      '혹은, 내가 오늘 마음이 편한 부분이 있었으려나. 요즘은 학부 생활의 마지막 시험, 계속 병행하는 근로 일정, 새 출발 준비로 정신이 없다. 사실 지금도 미래를 생각하면 숨이 턱 막히고, 과연 그게 의미가 있을까 회의가 든다.',
+      '이 자리에 있든 자리를 옮기든 무엇이 더 나을지 알 수 없으나, 변화가 생기지 않으면 이 끝없는 고민도 더 깊어져만 갈 것이다.']},
+ {d:'12.12',w:'토',pull:'무슨 비명을 지르는 것 마냥.',
+  ph:[['20261212_161637.jpg','16:16']],
+  tx:['분명 어제는 포근해 보였는데, 오늘은 진짜로 무슨 비명을 지르는 것마냥 처량해 보인다. 유심히 보는 각도나 부위에 따라 많이 다른 것 같기는 한데, 오늘따라 튼튼한 밑동이나 자리를 잡아가는 잔가지 말고, 불에 탄 듯한 저 중간 지점이 자꾸 눈에 밟힌다.']},
+ {d:'12.13',w:'일',pull:'사라진다 하면 아쉬운 감정마저.',empty:true,
+  ph:[],
+  tx:['동아리 MT에 참여해 집을 떠나 있는 동안 격물을 하지 못했다. 그런데 계속 나무에 관심을 갖고 무언가를 찾아내려, 끄집어내려 했던 탓일까. 괜스레 나무 생각이 났다. 어떤 변화가 생겼으려나, 혹시 사라지지는 않았을까.',
+      '이제는 저 나무가 사라진다 하면, 아쉬운 감정마저 들 것 같다.']},
+ {d:'12.14',w:'월',pull:'저 종이컵은 내가 치웠다.',
+  ph:[['20261214_221326.jpg','22:13']],
+  tx:['여태 본 나무 중 제일 생기 있어 보인다. 글쎄, 하루 안 봤다고 반가운 마음이 들기라도 한 걸까.',
+      '그런데 나무 아래 누가 버리고 간 종이컵이 하나 있었다. 여태 단 한 번도 쓰레기가 있던 적이 없는데, 하필 내가 딱 하루 눈을 뗀 사이 생기다니. 아무 의미 없는 현상인데 자꾸 의미를 부여하게 된다. 내가 돌보는 것도 없지만, 내가 안 보니 지저분해지는 걸까.',
+      '저 종이컵은 내가 치웠다. 나무와 어울리지 않아 보였다.']},
+ {d:'12.15',w:'화',pull:'이제는 그렇게 처량하게 보이지 않는다.',
+  ph:[['20261215_100205.jpg','10:02']],
+  tx:['맑은 날씨 탓인지, 이제는 나도 모르게 정이 든 것인지, 나무가 제법 생기 있어 보인다. 껍질이 벗겨진 부분도, 불에 타버린 듯한 지점도, 오늘은 그렇게 처량하게 보이지 않는다.']},
+ {d:'12.16',w:'수',pull:'이 녀석도 온 밤을 이러고 있었겠네.',
+  ph:[['20261216_065137.jpg','06:51'],['20261216_203004.jpg','20:30']],
+  tx:['오전 10시 시험에 응시하려 아침 일찍 집을 나섰다. 밤을 샜고, 애매하게 자다 낭패를 볼까 봐, 기숙사에 사는 친구와 도서관에서 만나 공부하다 시험장에 들어가기로 했다. 늘 보던 모습인데, 새벽에 본 나무는 뭔가 상쾌해 보였다.',
+      '한편으론 내가 밤을 새서 그런지, 이 녀석도 온종일 온 밤을 이러고 있었겠네 싶어 웃음이 나기도 한다. 이제 진짜 정이 든 걸까. 그리고 이게 — 양명이 말했던 그 이상한 노이로제 증상 같은 것과 비슷한 맥락일까.',
+      '저녁에 시험과 근로를 마치고 돌아왔을 땐 비가 많이 내리고 있었는데, 비를 맞는 모습에도 평소와 달리 그리 처량해 보이지 않았다.']},
+ {d:'12.17',w:'목',pull:'12시 17분 17초.',special:true,
+  ph:[['20261217_104925.jpg','10:49'],['20261217_121717.jpg','12:17:17']],
+  tx:['격물을 하는 마지막 날이다. 오늘따라 유독 야위어 보인다. 까맣게 탄 느낌은 아닌데, 마치 굶거나 잠을 못 자 쾡한 듯한 모습이다. 내가 격물을 그만두는 게 아쉬워서일까, 불쌍한 척을 하는 것 같기도 하다.',
+      '과연 나는 그간 격물을 하며 무엇을 느꼈을까. 이게 내가 살아가며 새로운 생각을 할 때 어떤 경험치로 작용하게 될까.'],
+  sp:'<b>추신.</b> 마지막 격물 사진을 찍은 시간을 확인해 봤다. 오늘이 12월 17일, 그리고 찍은 시각이 정확히 <b>12시 17분 17초</b>. 전혀 맞출 생각이 없었다. 오전에 예약된 치과를 다녀와 한참 나무를 격물하다, 이제 들어가야겠다 하고 마지막 사진을 딱 찍었을 뿐인데. 제출물 페이지를 만들며 확인해보니 시각이 날짜와 딱 겹쳐 있었다. 우연인 걸 알고, 미신을 믿고 싶지도 않지만 … 이건 너무나 놀랍다.'}
+];
+
+// build catalogue
+const cat=document.getElementById('cat');
+DAYS.forEach((day,i)=>{
+  const c=document.createElement('div');
+  c.className='card'+(day.empty?' empty':'')+(day.special?' special':'');
+  c.setAttribute('data-i',i);
+  const [mm,dd]=day.d.split('.');
+  if(day.empty){
+    c.innerHTML=`<div class="mark">사진 없음<br>· 성찰 ·</div><div class="grad"></div>
+      <div class="d"><div class="n">${dd}</div><div class="w">${mm}월 · ${day.w}</div></div>`;
+  }else{
+    c.innerHTML=`<img src="${TH}${day.ph[0][0]}" loading="lazy" alt="${day.d}">
+      <div class="grad"></div>
+      ${day.ph.length>1?`<div class="cnt">${day.ph.length}장</div>`:''}
+      <div class="d"><div class="n">${dd}</div><div class="w">${mm}월 · ${day.w}</div></div>`;
+  }
+  c.addEventListener('click',()=>openDay(i));
+  cat.appendChild(c);
+});
+
+// modal
+const modal=document.getElementById('modal'),mimg=document.getElementById('mimg'),
+      mtext=document.getElementById('mtext');
+let cur=0;
+function openDay(i){cur=i;render();modal.classList.add('on');document.body.style.overflow='hidden';}
+function closeDay(){modal.classList.remove('on');document.body.style.overflow='';}
+function render(){
+  const day=DAYS[cur];const [mm,dd]=day.d.split('.');
+  // image side
+  if(day.empty){
+    mimg.innerHTML=`<div class="noimg">사진이 없는 날<br><span style="font-size:12px;color:#8a7c66">MT로 집을 비운 하루<br>그러나 나름의 성찰이 있었다</span></div>`;
+  }else{
+    let strip = day.ph.length>1 ? `<div class="strip">`+day.ph.map((p,k)=>
+       `<img src="${TH}${p[0]}" data-k="${k}" class="${k===0?'sel':''}">`).join('')+`</div>` : '';
+    mimg.innerHTML=`<div class="main"><img id="mainimg" src="${F}${day.ph[0][0]}"></div>
+       <div class="tstamp" id="tstamp">촬영 ${day.ph[0][1]}</div>${strip}`;
+    if(day.ph.length>1){
+      mimg.querySelectorAll('.strip img').forEach(el=>{
+        el.addEventListener('click',()=>{
+          const k=+el.dataset.k;
+          document.getElementById('mainimg').src=F+day.ph[k][0];
+          document.getElementById('tstamp').textContent='촬영 '+day.ph[k][1];
+          mimg.querySelectorAll('.strip img').forEach(x=>x.classList.remove('sel'));
+          el.classList.add('sel');
+        });
+      });
+    }
+  }
+  // text side
+  let html=`<div class="hd"><div class="big">${mm}.${dd}</div><div class="w">${day.w}요일${day.ph.length?' · 사진 '+day.ph.length+'장':''}</div></div>
+    <div class="pull">“${day.pull}”</div>`;
+  html+=day.tx.map(t=>`<p>${t}</p>`).join('');
+  if(day.sp) html+=`<div class="special">${day.sp}</div>`;
+  mtext.innerHTML=html;mtext.scrollTop=0;
+}
+document.getElementById('mclose').onclick=closeDay;
+document.getElementById('mprev').onclick=()=>{cur=(cur-1+DAYS.length)%DAYS.length;render();};
+document.getElementById('mnext').onclick=()=>{cur=(cur+1)%DAYS.length;render();};
+modal.addEventListener('click',e=>{if(e.target===modal)closeDay();});
+document.addEventListener('keydown',e=>{
+  if(!modal.classList.contains('on'))return;
+  if(e.key==='Escape')closeDay();
+  if(e.key==='ArrowLeft'){cur=(cur-1+DAYS.length)%DAYS.length;render();}
+  if(e.key==='ArrowRight'){cur=(cur+1)%DAYS.length;render();}
+});
+
+// 四 callouts
+const callout=document.getElementById('callout');
+document.querySelectorAll('.mk').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const c=CALL[+b.dataset.c];
+    callout.innerHTML=`<b>${c.t}</b><span>${c.d}</span>`;
+    document.querySelectorAll('.mk').forEach(x=>x.style.background='rgba(156,90,51,.92)');
+    b.style.background='#5c3016';
+  });
+});
+
+// reveal
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// progress
+const bar=document.getElementById('bar');
+addEventListener('scroll',()=>{const h=document.documentElement;const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;bar.style.width=p+'%';},{passive:true});
+</script>
+</body>
+</html>
